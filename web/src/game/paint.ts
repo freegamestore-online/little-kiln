@@ -206,7 +206,7 @@ export class Painter {
     const motif = BANDS[op.i];
     if (!motif) return;
     // keep the whole pattern on the wall, clear of the rim and the foot
-    const half = Math.min(0.5, (op.s * 0.48) / this.arc.total);
+    const half = Math.min(0.5, (op.s * 0.5) / this.arc.total + 0.035);
     const v = clamp(op.v, half, 1 - half);
     const { sy, r } = this.scaleAt(v);
     let n = Math.max(3, Math.round((TAU * r) / (op.s * motif.aspect)));
