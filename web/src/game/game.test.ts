@@ -98,6 +98,14 @@ describe("orders", () => {
     }
   });
 
+  it("asks for different colours in different words", () => {
+    const rng = seeded(11);
+    const board: ReturnType<typeof makeOrder>[] = [];
+    for (let i = 0; i < 4; i++) board.push(makeOrder(rng, 0, board));
+    expect(new Set(board.map((o) => o.hue)).size).toBe(4);
+    expect(new Set(board.map((o) => orderText(o).split(" a")[0])).size).toBe(4);
+  });
+
   it("gives everyone the same pot of the day", () => {
     expect(dailyOrder("2026-12-24")).toEqual(dailyOrder("2026-12-24"));
     expect(dailyOrder("2026-12-24").form + dailyOrder("2026-12-24").face).not.toBe(dailyOrder("2026-12-25").form + dailyOrder("2026-12-25").face);
