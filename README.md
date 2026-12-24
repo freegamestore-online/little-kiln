@@ -1,4 +1,10 @@
-# template-game-canvas
+# Little Kiln
+
+A calm pottery game for FreeGameStore. Throw clay on a spinning wheel, fire it in the kiln,
+paint it with glazes, bands and stamps, and keep every pot on your shelf. Play freely or
+take orders for coins, which unlock more glazes, clays, stamps and bands.
+
+How the code is laid out is in `CLAUDE.md`.
 
 ## Mobile viewport defaults
 
