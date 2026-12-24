@@ -31,7 +31,7 @@ export default function App() {
   const [round, setRound] = useState(0);
   const [orb, setOrb] = useState(nextOrb());
   const [pops, setPops] = useState<{ id: number; points: number; x: number; y: number }[]>([]);
-  const [best, updateBest] = useHighScore("APPNAME-best");
+  const [best, updateBest] = useHighScore("Little Kiln-best");
   const [isNewBest, setIsNewBest] = useState(false);
   const shownAt = useRef(0);
   const popId = useRef(0);
@@ -80,10 +80,10 @@ export default function App() {
 
   if (phase === "start") {
     return (
-      <GameShell topbar={<GameTopbar title="APPNAME" score={0} />}>
+      <GameShell topbar={<GameTopbar title="Little Kiln" score={0} />}>
         <GameAuth />
         <StartScreen
-          title="APPNAME"
+          title="Little Kiln"
           tagline="Tap the orbs, fast."
           howToPlay={HOW_TO_PLAY}
           onPlay={start}
@@ -93,7 +93,7 @@ export default function App() {
   }
 
   return (
-    <GameShell topbar={<GameTopbar title="APPNAME" showScore score={score} stats={[{ label: "Best", value: best }]} />}>
+    <GameShell topbar={<GameTopbar title="Little Kiln" showScore score={score} stats={[{ label: "Best", value: best }]} />}>
       <GameAuth />
       <div ref={areaRef} className="relative h-full w-full overflow-hidden">
         <canvas

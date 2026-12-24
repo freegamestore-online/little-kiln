@@ -19,6 +19,6 @@ describe("App", () => {
     }
     expect(screen.getByRole("dialog")).toBeTruthy();
     expect(screen.getByRole("button", { name: /play again/i })).toBeTruthy();
-    expect(Number(localStorage.getItem("APPNAME-best"))).toBeGreaterThan(0);
+    expect(Number(localStorage.getItem("Little Kiln-best"))).toBeGreaterThan(0);
   });
 });
