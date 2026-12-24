@@ -205,13 +205,16 @@ export class Painter {
   private band(op: Extract<Op, { k: "band" }>): void {
     const motif = BANDS[op.i];
     if (!motif) return;
-    const { sy, r } = this.scaleAt(op.v);
+    // keep the whole pattern on the wall, clear of the rim and the foot
+    const half = Math.min(0.5, (op.s * 0.48) / this.arc.total);
+    const v = clamp(op.v, half, 1 - half);
+    const { sy, r } = this.scaleAt(v);
     let n = Math.max(3, Math.round((TAU * r) / (op.s * motif.aspect)));
     if (motif.name === "Checks" && n < 4) n = 4;
     this.both(op.c, (g) => {
       for (let i = -1; i <= n; i++) {
         g.save();
-        g.translate((i / n) * TEX_W, (1 - op.v) * TEX_H);
+        g.translate((i / n) * TEX_W, (1 - v) * TEX_H);
         g.scale(TEX_W / (n * motif.aspect), op.s * sy);
         motif.draw(g);
         g.restore();

@@ -1,6 +1,6 @@
 import { type Camera, fitDistance } from "./camera";
 import { handlePath } from "./mesh";
-import { Painter } from "./paint";
+import { type Op, Painter, TEX_W } from "./paint";
 import { Renderer } from "./renderer";
 import type { Shape } from "./shape";
 import { type PotData, type ShelfPot, unpackShape } from "./store";
@@ -20,6 +20,23 @@ export function portrait(shape: Shape, aspect: number): Camera {
   const height = shape.h + 0.55;
   const fov = 0.5;
   return { fov, aspect, shiftY: 0, pitch: shape.h < 0.7 ? 0.42 : 0.24, targetY: height / 2 - 0.3, dist: fitDistance(fov, aspect, wide + 0.2, height) };
+}
+
+/** How far to turn a pot so its first stamp, or its longest brush stroke, faces the camera. */
+export function bestSide(ops: Op[]): number {
+  let u = -1;
+  const stamp = ops.find((o) => o.k === "stamp");
+  if (stamp?.k === "stamp") u = stamp.u;
+  else {
+    let most = 0;
+    for (const o of ops) {
+      if (o.k !== "brush" || o.c < 0 || o.p.length <= most) continue;
+      most = o.p.length;
+      const mid = o.p[Math.floor(o.p.length / 4) * 2]!;
+      if (mid >= 0) u = mid / TEX_W;
+    }
+  }
+  return u < 0 ? 0.35 : Math.PI / 2 - (1 - u) * Math.PI * 2 + 0.2;
 }
 
 /** Takes the pictures: a small one for the shelf, a big one to share. */
@@ -44,7 +61,7 @@ export class Photographer {
       painter.reset(shape, pot.ops);
       this.renderer.draw(
         {
-          shape, painter, shapeVersion: 0, clay: pot.clay, finish: pot.finish, spin: 0.35, camera: portrait(shape, w / h),
+          shape, painter, shapeVersion: 0, clay: pot.clay, finish: pot.finish, spin: bestSide(pot.ops), camera: portrait(shape, w / h),
           dry: 1, glazed: 1, heat: 0, tone: pot.fire, kiln: 0, night: 0, mess: 0, finger: 0, touch: 0, cursorV: -1, time: 0,
         },
         w, h,

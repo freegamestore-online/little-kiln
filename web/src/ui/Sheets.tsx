@@ -27,7 +27,7 @@ export function Outline({ order, className }: { order: Order; className?: string
 export function OrdersSheet({ snap, onTake, onSwap, onClose }: { snap: Snap; onTake: (o: Order | null) => void; onSwap: (id: string) => void; onClose: () => void }) {
   return (
     <Sheet title="Orders" note="Pick one, or just play" onClose={onClose}>
-      <ul className="mx-auto grid max-w-4xl gap-3 landscape:grid-cols-2">
+      <ul className="mx-auto grid max-w-4xl gap-3 md:grid-cols-2">
         {snap.orders.map((o) => {
           const mine = snap.order?.id === o.id;
           return (

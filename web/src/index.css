@@ -21,6 +21,9 @@
 /* Fonts loaded via <link> in index.html (Manrope + Fraunces from Google Fonts) */
 
 :root {
+  /* Both themes are ours, so browsers shouldn't recolour the page themselves */
+  color-scheme: light dark;
+
   /* Neutrals: warm paper and clay */
   --paper: #fffaf3;
   --ink: #2b1d14;

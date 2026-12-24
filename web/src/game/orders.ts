@@ -107,15 +107,18 @@ export function makeOrder(rng: Rng, done: number, avoid: Order[] = [], daily?: s
     extra = rng() < 0.55 ? { k: "band", i: pickFrom(rng, free(BANDS)) } : { k: "stamp", i: pickFrom(rng, free(STAMPS)) };
   }
   const base = 20 + f.level * 12 + (extra ? 10 : 0);
+  // no two people on the board ask for the same colour or in the same words
+  const hues = HUES.map((_, k) => k).filter((k) => !avoid.some((o) => o.hue === k));
+  const hellos = HELLOS.map((_, k) => k).filter((k) => !avoid.some((o) => o.face % HELLOS.length === k));
   const wobble = done < 2 && !daily ? 0 : 0.12;
   return {
     id: daily ? `day-${daily}` : `o${Math.floor(rng() * 1e9).toString(36)}`,
     who: pickFrom(rng, NAMES.filter((n) => !names.has(n))),
-    face: Math.floor(rng() * 1e6),
+    face: Math.floor(rng() * 1e5) * HELLOS.length + pickFrom(rng, hellos),
     form: i,
     tall: 1 + (rng() * 2 - 1) * wobble,
     wide: 1 + (rng() * 2 - 1) * wobble * 0.6,
-    hue: Math.floor(rng() * HUES.length),
+    hue: pickFrom(rng, hues),
     extra,
     pay: daily ? base * 2 : base,
     daily: Boolean(daily),
